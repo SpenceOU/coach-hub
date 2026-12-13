@@ -33,7 +33,7 @@ def create_app(test_config=None):
 
     @app.route("/health")
     def health():
-        return {"status": "healthy"}
+        return {"status": "unhealthy"}, 503
 
     from . import db, auth, logs
     logs.init_logging(app)
