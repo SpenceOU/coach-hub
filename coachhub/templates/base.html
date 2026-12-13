@@ -3,16 +3,20 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coach Hub</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
 <body>
-<h1>Coach Hub</h1>
-<nav>
+<header class="site"><div class="bar">
+<a class="brand" href="{{ url_for('index') }}">Coach Hub</a>
+<nav aria-label="Main">
     <a href="{{ url_for('index') }}">Home</a>
-    {% if g.user %}<span>{{ g.user['email'] }} ({{ g.user['role'] }})</span> <a href="{{ url_for('auth.logout') }}">Log out</a>{% else %}<a href="{{ url_for('auth.login') }}">Log in</a> <a href="{{ url_for('auth.register') }}">Coach sign up</a>{% endif %}
-    {% if g.user and g.user['role'] == 'coach' %}<a href="{{ url_for('auth.new_user') }}">Add player/parent account</a>{% endif %}
     {% if g.user %}<a href="{{ url_for('roster.list_players') }}">Roster</a>{% endif %}
     {% if g.user %}<a href="{{ url_for('events.schedule') }}">Schedule</a>{% endif %}
     {% if g.user %}<a href="{{ url_for('announcements.list_announcements') }}">Announcements</a>{% endif %}
     {% if g.user %}<a href="{{ url_for('reports.attendance_report') }}">Attendance report</a>{% endif %}
-</nav>
-{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+    {% if g.user and g.user['role'] == 'coach' %}<a href="{{ url_for('auth.new_user') }}">Add player/parent account</a>{% endif %}
+    {% if g.user %}<span class="who">{{ g.user['email'] }} ({{ g.user['role'] }})</span> <a href="{{ url_for('auth.logout') }}">Log out</a>{% else %}<a href="{{ url_for('auth.login') }}">Log in</a> <a href="{{ url_for('auth.register') }}">Coach sign up</a>{% endif %}
+</nav></div></header>
+<main>
+{% for m in get_flashed_messages() %}<div class="flash" role="status">{{ m }}</div>{% endfor %}
 {% block content %}{% endblock %}
+</main>
+<footer>Coach Hub: roster, schedule, and attendance for youth teams.</footer>
 </body></html>

@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% block content %}
 <h2>Roster</h2>
 {% if g.user['role'] == 'coach' %}<p><a href="{{ url_for('roster.add_player') }}">+ Add player</a></p>{% endif %}
-<table>
+<div class="table-wrap"><table>
 <tr><th>#</th><th>Name</th>{% if g.user['role'] == 'coach' %}<th>Contact</th><th>Actions</th>{% endif %}</tr>
 {% for p in players %}
 <tr><td>{{ p['jersey'] or '' }}</td><td>{{ p['name'] }}</td>
@@ -10,5 +10,5 @@
 <form class="inline" method="post" action="{{ url_for('roster.delete_player', player_id=p['id']) }}"><button class="danger">Remove</button></form></td>{% endif %}
 </tr>
 {% else %}<tr><td colspan="4">{% if g.user['role'] == 'parent' %}No player is linked to your account yet. Ask your coach.{% else %}No players yet.{% endif %}</td></tr>{% endfor %}
-</table>
+</table></div>
 {% endblock %}

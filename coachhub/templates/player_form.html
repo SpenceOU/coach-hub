@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block content %}
 <h2>{{ 'Edit' if player else 'Add' }} player</h2>
-<form method="post">
+<form method="post" class="form-card">
 <label>Name<br><input name="name" value="{{ player['name'] if player else '' }}" required></label><br>
 <label>Jersey number<br><input name="jersey" value="{{ player['jersey'] if player and player['jersey'] is not none else '' }}"></label><br>
 <label>Contact (email or phone)<br><input name="contact" value="{{ player['contact'] if player else '' }}"></label><br>

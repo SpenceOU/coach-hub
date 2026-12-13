@@ -13,10 +13,23 @@ def create_app(test_config=None):
 
     @app.route("/")
     def index():
+        # AI-GENERATED (Claude): home dashboard (next event, counts, latest announcements).
+        from datetime import date
         from flask import g
         from .announcements import latest_announcements
-        announcements = latest_announcements(3) if g.user else []
-        return render_template("index.html", announcements=announcements)
+        from .db import get_db
+        ctx = {"announcements": [], "next_event": None, "player_count": 0, "upcoming_count": 0}
+        if g.user:
+            db = get_db()
+            today = date.today().isoformat()
+            ctx["announcements"] = latest_announcements(3)
+            ctx["next_event"] = db.execute(
+                "SELECT * FROM events WHERE event_date >= ? ORDER BY event_date, event_time LIMIT 1", (today,)
+            ).fetchone()
+            ctx["upcoming_count"] = db.execute(
+                "SELECT COUNT(*) FROM events WHERE event_date >= ?", (today,)).fetchone()[0]
+            ctx["player_count"] = db.execute("SELECT COUNT(*) FROM players").fetchone()[0]
+        return render_template("index.html", **ctx)
 
     @app.route("/health")
     def health():

@@ -1,14 +1,48 @@
-body{font-family:Arial,Helvetica,sans-serif;max-width:860px;margin:0 auto;padding:16px;color:#222}
-nav{display:flex;gap:14px;flex-wrap:wrap;padding:10px 0;border-bottom:2px solid #1a56db;margin-bottom:16px}
-nav a{color:#1a56db;text-decoration:none;font-weight:bold}
-table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:6px 8px;text-align:left}
-th{background:#f0f4ff}
-input,select{padding:6px;margin:4px 0;width:100%;max-width:340px;box-sizing:border-box}
-button{padding:7px 14px;background:#1a56db;color:#fff;border:0;border-radius:4px;cursor:pointer}
-button.danger{background:#c81e1e}
-.flash{padding:8px 12px;background:#fff4cc;border:1px solid #e6c200;margin-bottom:10px}
-form.inline{display:inline}
-.card{border:1px solid #ccc;border-radius:6px;padding:10px 14px;margin-bottom:12px;background:#fafcff}
-.card h3{margin:0 0 4px}
-textarea{width:100%;max-width:520px;padding:6px;box-sizing:border-box}
+/* Coach Hub styles. AI-GENERATED (Claude): visual design drafted by Claude, reviewed and tuned by Spencer. */
+:root{--navy:#0f2747;--blue:#1a56db;--blue-light:#eef3ff;--red:#c81e1e;--gray:#6b7280;--border:#d8dee9;--bg:#f6f8fc}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:0;color:#1f2937;background:var(--bg);line-height:1.5}
+header.site{background:var(--navy);color:#fff}
+header.site .bar{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+header.site .brand{font-size:1.4rem;font-weight:700;color:#fff;text-decoration:none;letter-spacing:.3px}
+nav{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;flex:1}
+nav a{color:#cfe0ff;text-decoration:none;font-weight:600;padding:4px 2px;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus{color:#fff;border-bottom-color:#fff}
+nav .who{margin-left:auto;color:#9db4de;font-size:.85rem}
+main{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+h2{margin-top:0;color:var(--navy)}
+a{color:var(--blue)}
+.flash{padding:10px 14px;background:#fff4cc;border:1px solid #e6c200;border-radius:6px;margin-bottom:14px}
+.card,.form-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(15,39,71,.05)}
+.card h3{margin:0 0 4px;color:var(--navy)}
+.card small,small{color:var(--gray)}
+.form-card{max-width:520px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:14px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:10px;padding:14px 18px}
+.stat .num{font-size:2rem;font-weight:700;color:var(--blue)}
+.stat .label{color:var(--gray);font-size:.9rem}
+.hero{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:12px;padding:28px 24px;margin-bottom:16px}
+.hero h2{color:#fff;margin:0 0 6px;font-size:1.8rem}
+.hero a.btn{margin-right:8px}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+th,td{border-bottom:1px solid var(--border);padding:9px 10px;text-align:left}
+th{background:var(--blue-light);color:var(--navy);font-size:.9rem}
+tr:last-child td{border-bottom:0}
 tr.low td{background:#fde8e8}
+.table-wrap{overflow-x:auto}
+label{font-weight:600;font-size:.92rem}
+input,select,textarea{padding:8px;margin:4px 0 10px;width:100%;max-width:420px;border:1px solid #b9c2d3;border-radius:6px;font:inherit}
+input:focus,select:focus,textarea:focus,button:focus,a:focus{outline:3px solid #9ec2ff;outline-offset:1px}
+input[type=checkbox]{width:auto;max-width:none}
+button,a.btn{display:inline-block;padding:8px 16px;background:var(--blue);color:#fff;border:0;border-radius:6px;cursor:pointer;font:inherit;font-weight:600;text-decoration:none}
+button:hover,a.btn:hover{background:#1646b0}
+button.danger{background:var(--red)}
+button.danger:hover{background:#a31515}
+a.btn.light{background:#fff;color:var(--navy)}
+form.inline{display:inline}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;text-transform:uppercase}
+.badge.practice{background:#e0ecff;color:#1a56db}
+.badge.game{background:#ffe9d6;color:#b54708}
+.muted{color:var(--gray)}
+footer{max-width:980px;margin:0 auto;padding:0 16px 24px;color:var(--gray);font-size:.82rem}
+@media (max-width:600px){nav .who{margin-left:0;width:100%}th,td{padding:7px 6px;font-size:.9rem}}
