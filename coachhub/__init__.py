@@ -19,5 +19,8 @@ def create_app(test_config=None):
     def health():
         return {"status": "healthy"}
 
+    from . import db, auth
+    db.init_app(app)
+    app.register_blueprint(auth.bp)
 
     return app

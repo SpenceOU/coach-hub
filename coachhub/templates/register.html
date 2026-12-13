@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h2>Coach sign up</h2>
+<form method="post">
+<label>Email<br><input type="email" name="email" required></label><br>
+<label>Password (8+ characters)<br><input type="password" name="password" minlength="8" required></label><br>
+<button>Create coach account</button>
+</form>
+{% endblock %}
