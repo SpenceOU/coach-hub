@@ -1,49 +1,81 @@
 # Coach Hub
 
-Coach Hub is a web app that helps youth sports coaches manage their team in one place. Coaches can build a roster, schedule practices and games, take attendance, and post announcements. Players and parents get a simple view of the schedule and updates, and parents only see their own child's information.
+Coach Hub is a web app that helps youth sports coaches manage their team in one place. Coaches build a roster, schedule practices and games, and take attendance. Players and parents get a read-only view of the schedule, and contact information is hidden from everyone except coaches.
 
-## Planned Tech Stack
+## Project Status (MVP)
 
-- **Backend:** Python, Flask
-- **Database:** PostgreSQL
-- **Frontend:** HTML, CSS, JavaScript
-- **Containers:** Docker and Docker Compose
-- **CI/CD:** GitHub Actions
-- **Hosting:** Google Cloud Run
-- **Planning:** Jira and Confluence
+Working now:
+- Coach sign up and login (passwords are hashed)
+- Roles: coach, player, parent (coaches create player/parent accounts)
+- Roster: add, edit, and remove players
+- Schedule: coaches create and cancel practices and games; everyone can view them
+- Attendance: coaches mark who attended each event
+- Docker container, automated tests, and GitHub Actions CI
 
-## Planned Features
+Planned next (see Jira): parent-only-sees-own-child privacy, announcements, attendance report, AI-drafted announcements, PostgreSQL.
 
-- Login and role-based access (coach, player, parent)
-- Team roster management
-- Schedule practices and games
-- Attendance tracking and reports
-- Team announcements
-- AI-drafted announcements from short coach notes (stretch goal, no player data sent to the AI)
+## Tech Stack
 
-## Installation (planned)
+- Backend: Python, Flask, gunicorn
+- Database: SQLite for the MVP (PostgreSQL planned for the Production Ready sprint)
+- Frontend: HTML, CSS (Jinja templates)
+- Containers: Docker and Docker Compose
+- CI/CD: GitHub Actions
+- Hosting: Google Cloud Run
+- Testing: pytest
 
-1. Clone the repo: `git clone https://github.com/SpenceOU/coach-hub.git`
-2. Go into the folder: `cd coach-hub`
-3. Start the app: `docker compose up --build`
-4. Open http://localhost:5000 in your browser
+## Setup
 
-## Usage Examples (planned)
+Run with Docker:
 
-- A coach logs in, adds players to the roster, and schedules Saturday's game.
-- A parent logs in and sees only their child's schedule and announcements.
-- A coach types a short note and the AI drafts a full announcement to review before posting.
+    docker compose up --build
 
-## AI Integration
+Then open http://localhost:5000
 
-- AI coding assistants help write code, tests, and documentation. All AI output is reviewed and tested before it is used.
-- Planned feature: AI drafts announcements from a coach's notes. The coach always reviews before posting, and no player data is sent to the AI.
+Run without Docker:
+
+    python -m venv venv
+    venv\Scripts\activate        (Mac/Linux: source venv/bin/activate)
+    pip install -r requirements-dev.txt
+    flask --app coachhub run --debug
+
+Run the tests:
+
+    pytest -v
+
+## How to Use
+
+1. Click "Coach sign up" and create a coach account, then log in.
+2. Add players on the Roster page.
+3. Add practices and games on the Schedule page.
+4. Click "Attendance" next to an event to mark who showed up.
+5. Use "Add player/parent account" so families can log in and view the schedule.
+
+## Deployment
+
+The app is built from the Dockerfile and deployed to Google Cloud Run. Cloud Run provides the PORT variable, and the container listens on it. Note: the MVP uses SQLite stored in the container, so data resets when Cloud Run restarts. PostgreSQL will fix this in Sprint 2.
+
+## Git Workflow
+
+Every feature was built on its own branch and merged into main with a pull request:
+- feature/app-skeleton-docker
+- feature/auth-and-roles
+- feature/roster
+- feature/schedule-and-attendance
+- feature/tests-ci-docs
+
+## AI Tool Usage
+
+- Claude (Anthropic AI assistant): generated the initial Flask structure, routes, templates, tests, Dockerfile, and CI workflow; I reviewed the code, ran the tests, and wrote the pull requests and Jira updates.
+- GitHub Copilot: planned for inline suggestions and test ideas while editing.
+- Review: all AI-generated code was run and tested before merging. Player data is never sent to any AI tool.
 
 ## Project Planning
 
 - Jira: https://spencer-utomi.atlassian.net/jira/software/projects/KAN/boards/1
 - Confluence: https://spencer-utomi.atlassian.net/wiki/spaces/~712020c9ff64408936469e91dc057880e6d2ad/overview
 
-## Status
+## Known Limitations
 
-Planning and design phase. Development begins with Sprint 1 (MVP Core Features).
+- No CSRF protection or password reset yet (planned)
+- SQLite data is not persistent on Cloud Run
