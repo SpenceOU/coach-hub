@@ -3,6 +3,7 @@ import re
 from flask import Blueprint, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 from .db import get_db
+from .logs import log_failed_login
 
 bp = Blueprint("auth", __name__)
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
@@ -72,6 +73,7 @@ def login():
         user = get_db().execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
         if user is None or not check_password_hash(user["password_hash"], request.form.get("password") or ""):
             flash("Incorrect email or password.")
+            log_failed_login()
         else:
             session.clear()
             session["user_id"] = user["id"]

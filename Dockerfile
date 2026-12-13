@@ -6,4 +6,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 # Cloud Run sets PORT (8080). Locally docker-compose maps it to 5000.
 ENV PORT=8080 DATABASE=/tmp/coachhub.db
-CMD exec gunicorn --bind 0.0.0.0:${PORT} --workers 1 "coachhub:create_app()"
+CMD exec gunicorn --bind 0.0.0.0:${PORT} --workers 1 --access-logfile - --error-logfile - "coachhub:create_app()"
