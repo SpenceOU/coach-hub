@@ -23,7 +23,8 @@ def test_roster_rejects_non_numeric_jersey_number(coach):
 
 def test_parent_cannot_edit_or_see_contacts(app, coach, client):
     coach.post("/roster/add", data={"name": "Jamal", "jersey": "23", "contact": "555-0100"})
-    coach.post("/users/new", data={"email": "mom@example.com", "password": "password123", "role": "parent"})
+    coach.post("/users/new", data={"email": "mom@example.com", "password": "password123",
+                                   "role": "parent", "player_id": "1"})
     client.post("/login", data={"email": "mom@example.com", "password": "password123"})
     page = client.get("/roster/").data
     assert b"Jamal" in page and b"555-0100" not in page

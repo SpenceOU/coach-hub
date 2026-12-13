@@ -9,6 +9,6 @@
 <td><a href="{{ url_for('roster.edit_player', player_id=p['id']) }}">Edit</a>
 <form class="inline" method="post" action="{{ url_for('roster.delete_player', player_id=p['id']) }}"><button class="danger">Remove</button></form></td>{% endif %}
 </tr>
-{% else %}<tr><td colspan="4">No players yet.</td></tr>{% endfor %}
+{% else %}<tr><td colspan="4">{% if g.user['role'] == 'parent' %}No player is linked to your account yet. Ask your coach.{% else %}No players yet.{% endif %}</td></tr>{% endfor %}
 </table>
 {% endblock %}
