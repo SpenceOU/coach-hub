@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<h2>Schedule</h2>
+{% if g.user['role'] == 'coach' %}<p><a href="{{ url_for('events.add_event') }}">+ Add practice or game</a></p>{% endif %}
+<table>
+<tr><th>Date</th><th>Time</th><th>Type</th><th>Title</th><th>Location</th>{% if g.user['role'] == 'coach' %}<th>Actions</th>{% endif %}</tr>
+{% for e in events %}
+<tr><td>{{ e['event_date'] }}</td><td>{{ e['event_time'] }}</td><td>{{ e['kind'] }}</td><td>{{ e['title'] }}</td><td>{{ e['location'] }}</td>
+{% if g.user['role'] == 'coach' %}<td><a href="{{ url_for('events.attendance', event_id=e['id']) }}">Attendance</a>
+<form class="inline" method="post" action="{{ url_for('events.cancel_event', event_id=e['id']) }}"><button class="danger">Cancel</button></form></td>{% endif %}
+</tr>
+{% else %}<tr><td colspan="6">No events scheduled.</td></tr>{% endfor %}
+</table>
+{% endblock %}

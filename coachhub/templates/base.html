@@ -9,6 +9,7 @@
     {% if g.user %}<span>{{ g.user['email'] }} ({{ g.user['role'] }})</span> <a href="{{ url_for('auth.logout') }}">Log out</a>{% else %}<a href="{{ url_for('auth.login') }}">Log in</a> <a href="{{ url_for('auth.register') }}">Coach sign up</a>{% endif %}
     {% if g.user and g.user['role'] == 'coach' %}<a href="{{ url_for('auth.new_user') }}">Add player/parent account</a>{% endif %}
     {% if g.user %}<a href="{{ url_for('roster.list_players') }}">Roster</a>{% endif %}
+    {% if g.user %}<a href="{{ url_for('events.schedule') }}">Schedule</a>{% endif %}
 </nav>
 {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
 {% block content %}{% endblock %}

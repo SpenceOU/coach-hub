@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h2>Add practice or game</h2>
+<form method="post">
+<label>Type<br><select name="kind"><option value="practice">Practice</option><option value="game">Game</option></select></label><br>
+<label>Title<br><input name="title" required></label><br>
+<label>Date<br><input type="date" name="event_date" required></label><br>
+<label>Time<br><input type="time" name="event_time" required></label><br>
+<label>Location<br><input name="location" required></label><br>
+<button>Save</button>
+</form>
+{% endblock %}
