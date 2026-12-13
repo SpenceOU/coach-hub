@@ -86,6 +86,11 @@ jobs:
             --max-instances 1 --min-instances 1 \
             --set-env-vars SECRET_KEY=${{ secrets.SECRET_KEY }}
 
+      - name: Send traffic to the newest revision
+        run: |
+          # After a rollback, Cloud Run keeps traffic pinned to an older revision.
+          # This makes sure every new deploy actually serves users.
+          gcloud run services update-traffic $SERVICE_NAME --region ${{ secrets.GCP_REGION }} --to-latest
       - name: Health check (roll back if it fails)
         run: |
           URL=$(gcloud run services describe $SERVICE_NAME --region ${{ secrets.GCP_REGION }} --format='value(status.url)')
