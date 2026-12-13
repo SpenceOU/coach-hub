@@ -103,6 +103,8 @@ Required GitHub secrets (Settings > Secrets and variables > Actions):
 
 Proof that tests gate deployment: pull request #11 added a deliberately failing test. The test check went red, the deploy job was skipped, and removing the test turned the check green. That pull request was closed without merging.
 
+Proof that rollback works: pull request #20 deliberately shipped a release whose /health returned 503. The deploy job failed its health check, logged Health check FAILED, and automatically rolled traffic back to the previous revision (workflow run #30). The live app stayed healthy. A follow-up pull request reverted the change. After any rollback, the next deploy runs update-traffic --to-latest so new releases serve users again.
+
 ## Monitoring and Logging
 
 The app writes one log line per request to stdout, and Cloud Run collects it automatically:
@@ -175,4 +177,4 @@ Sprint 1 built the MVP, Sprint 2 added CI/CD with automatic deployment, and Spri
 
 - SQLite data is not persistent on Cloud Run: it resets on every deploy or restart. The service is limited to one instance that is kept warm (--max-instances 1 --min-instances 1) so data does not split between copies. PostgreSQL (Cloud SQL) is the planned fix.
 - No CSRF protection or password reset yet (planned)
-- The rollback step has been implemented and the health check passes on every deploy, but a real failed deploy has not been triggered to watch the rollback run.
+- A rollback restores the previous version of the code, but SQLite data still resets on every deploy.
