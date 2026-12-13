@@ -11,3 +11,18 @@ CREATE TABLE IF NOT EXISTS players (
     jersey INTEGER,
     contact TEXT
 );
+
+CREATE TABLE IF NOT EXISTS events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    kind TEXT NOT NULL CHECK (kind IN ('practice', 'game')),
+    title TEXT NOT NULL,
+    event_date TEXT NOT NULL,
+    event_time TEXT NOT NULL,
+    location TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS attendance (
+    event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+    player_id INTEGER NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+    present INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (event_id, player_id)
+);
