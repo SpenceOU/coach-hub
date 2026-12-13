@@ -56,7 +56,7 @@ Run the tests:
 
 Live app: https://coach-hub-699737660769.us-central1.run.app
 
-The app is built from the Dockerfile and deployed to Google Cloud Run through a Cloud Build trigger on the main branch. Cloud Run provides the PORT variable, and the container listens on it. Note: the MVP uses SQLite stored in the container, so data resets when Cloud Run restarts. PostgreSQL will fix this in Sprint 2.
+The app is built from the Dockerfile and deployed to Google Cloud Run automatically by the GitHub Actions pipeline (see CI/CD Pipeline below) whenever a pull request is merged to main and the tests pass. Cloud Run provides the PORT variable, and the container listens on it. Note: the MVP uses SQLite stored in the container, so data resets when Cloud Run restarts. PostgreSQL will fix this in Sprint 2.
 
 ## Git Workflow
 
@@ -88,6 +88,25 @@ Every feature was built on its own branch and merged into main with a pull reque
         return (name, int(jersey) if jersey else None, (form.get("contact") or "").strip()), None
 
 **Impact on development:** AI tools sped up writing boilerplate and tests, so I spent more time reviewing code, testing, and deploying. Every AI change was run through the pytest suite (14 tests) and CI before merging. Player data is never sent to any AI tool.
+
+## CI/CD Pipeline
+
+Workflow file: .github/workflows/ci.yml
+
+1. Test job (every push and pull request): installs dependencies, runs pytest, and builds the Docker image.
+2. Deploy job (only pushes to main, and only if the test job passes): builds and pushes the image to Google Container Registry, deploys it to Cloud Run, then calls /health.
+3. Rollback: if the health check fails, traffic is sent back to the previous revision and the workflow is marked failed.
+
+Required GitHub secrets (Settings > Secrets and variables > Actions):
+- GCP_PROJECT_ID: Google Cloud project ID
+- GCP_REGION: Cloud Run region (us-central1)
+- GCP_SA_KEY: service account key JSON (never commit this)
+- SECRET_KEY: Flask session secret used in production
+
+Troubleshooting:
+- Authentication step fails: check that GCP_SA_KEY holds the full JSON key.
+- Permission errors on deploy: the service account needs Cloud Run Admin, Service Account User, Storage Admin, and Artifact Registry roles.
+- Deploy skipped: deploys only run for pushes to main, not pull requests.
 
 ## Project Planning
 
