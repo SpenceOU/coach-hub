@@ -45,5 +45,12 @@ def attendance_rows(db, player_id=None):
 @bp.route("/attendance")
 @login_required
 def attendance_report():
-    rows = attendance_rows(get_db())
+    # Coaches see the whole team; players and parents only see their linked player.
+    db = get_db()
+    if g.user["role"] == "coach":
+        rows = attendance_rows(db)
+    elif g.user["player_id"] is not None:
+        rows = attendance_rows(db, g.user["player_id"])
+    else:
+        rows = []
     return render_template("report.html", rows=rows, threshold=LOW_ATTENDANCE_PERCENT)

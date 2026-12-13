@@ -19,7 +19,15 @@ def _clean_player(form):
 @bp.route("/")
 @login_required
 def list_players():
-    players = get_db().execute("SELECT * FROM players ORDER BY name").fetchall()
+    db = get_db()
+    # AI-GENERATED (Claude): parents only see the player their account is linked to.
+    if g.user["role"] == "parent":
+        if g.user["player_id"] is None:
+            players = []
+        else:
+            players = db.execute("SELECT * FROM players WHERE id = ?", (g.user["player_id"],)).fetchall()
+    else:
+        players = db.execute("SELECT * FROM players ORDER BY name").fetchall()
     return render_template("roster.html", players=players)
 
 

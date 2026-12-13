@@ -4,6 +4,8 @@
 <label>Email<br><input type="email" name="email" required></label><br>
 <label>Temporary password (8+ characters)<br><input type="password" name="password" minlength="8" required></label><br>
 <label>Role<br><select name="role"><option value="player">Player</option><option value="parent">Parent</option></select></label><br>
+<label>Linked player (a parent only sees their own child)<br>
+<select name="player_id"><option value="">-- none --</option>{% for p in players %}<option value="{{ p['id'] }}">{{ p['name'] }}</option>{% endfor %}</select></label><br>
 <button>Create account</button>
 </form>
 {% endblock %}

@@ -7,6 +7,6 @@
 <tr{% if r['low'] %} class="low"{% endif %}>
 <td>{{ r['jersey'] or '' }}</td><td>{{ r['name'] }}</td><td>{{ r['attended'] }}</td><td>{{ r['recorded'] }}</td>
 <td>{% if r['percent'] is none %}No data yet{% else %}{{ r['percent'] }}%{% endif %}</td></tr>
-{% else %}<tr><td colspan="5">No players yet.</td></tr>{% endfor %}
+{% else %}<tr><td colspan="5">{% if g.user['role'] == 'coach' %}No players yet.{% else %}No player is linked to your account yet. Ask your coach.{% endif %}</td></tr>{% endfor %}
 </table>
 {% endblock %}
