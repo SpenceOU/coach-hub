@@ -1,11 +1,11 @@
 {% extends "base.html" %}{% block content %}
 <h2>Attendance: {{ event['title'] }} ({{ event['event_date'] }})</h2>
 <form method="post">
-<table><tr><th>Present</th><th>Player</th></tr>
+<div class="table-wrap"><table><tr><th>Present</th><th>Player</th></tr>
 {% for p in players %}
 <tr><td><input type="checkbox" name="present" value="{{ p['id'] }}" {% if saved.get(p['id']) %}checked{% endif %} style="width:auto"></td><td>{{ p['name'] }}</td></tr>
 {% else %}<tr><td colspan="2">Add players to the roster first.</td></tr>{% endfor %}
-</table><br>
+</table></div><br>
 <button>Save attendance</button>
 </form>
 {% endblock %}

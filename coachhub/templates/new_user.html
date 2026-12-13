@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% block content %}
 <h2>Add a player or parent account</h2>
-<form method="post">
+<form method="post" class="form-card">
 <label>Email<br><input type="email" name="email" required></label><br>
 <label>Temporary password (8+ characters)<br><input type="password" name="password" minlength="8" required></label><br>
 <label>Role<br><select name="role"><option value="player">Player</option><option value="parent">Parent</option></select></label><br>

@@ -1,10 +1,24 @@
 {% extends "base.html" %}{% block content %}
-<h2>Welcome to Coach Hub</h2>
-<p>One place for your youth team: roster, schedule, and attendance.</p>
-{% if not g.user %}<p><a href="{{ url_for('auth.login') }}">Log in</a> or <a href="{{ url_for('auth.register') }}">sign up as a coach</a>.</p>{% endif %}
-{% if g.user and announcements %}
+{% if not g.user %}
+<div class="hero">
+    <h2>Welcome to Coach Hub</h2>
+    <p>One place for your youth team: roster, schedule, attendance, and announcements.</p>
+    <a class="btn light" href="{{ url_for('auth.login') }}">Log in</a>
+    <a class="btn light" href="{{ url_for('auth.register') }}">Sign up as a coach</a>
+</div>
+{% else %}
+<h2>Welcome back</h2>
+<div class="grid">
+    <div class="stat"><div class="num">{{ next_event['event_date'] if next_event else '--' }}</div>
+        <div class="label">Next event{% if next_event %}: {{ next_event['title'] }} at {{ next_event['event_time'] }}, {{ next_event['location'] }}{% else %}: nothing scheduled{% endif %}</div></div>
+    {% if g.user['role'] == 'coach' %}
+    <div class="stat"><div class="num">{{ player_count }}</div><div class="label">Players on the roster</div></div>
+    <div class="stat"><div class="num">{{ upcoming_count }}</div><div class="label">Upcoming events</div></div>
+    {% endif %}
+</div>
 <h3>Latest announcements</h3>
-{% for a in announcements %}<div class="card"><strong>{{ a['title'] }}</strong> <small>{{ a['created_at'][:10] }}</small><p>{{ a['body'] }}</p></div>{% endfor %}
+{% for a in announcements %}<div class="card"><strong>{{ a['title'] }}</strong> <small>{{ a['created_at'][:10] }}</small><p>{{ a['body'] }}</p></div>
+{% else %}<p class="muted">No announcements yet.</p>{% endfor %}
 <p><a href="{{ url_for('announcements.list_announcements') }}">See all announcements</a></p>
 {% endif %}
 {% endblock %}
