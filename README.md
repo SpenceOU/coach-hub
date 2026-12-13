@@ -173,6 +173,6 @@ Sprint 1 built the MVP, Sprint 2 added CI/CD with automatic deployment, and Spri
 
 ## Known Limitations
 
-- SQLite data is not persistent on Cloud Run: it resets when an instance restarts. PostgreSQL (Cloud SQL) is the planned fix.
+- SQLite data is not persistent on Cloud Run: it resets on every deploy or restart. The service is limited to one instance that is kept warm (--max-instances 1 --min-instances 1) so data does not split between copies. PostgreSQL (Cloud SQL) is the planned fix.
 - No CSRF protection or password reset yet (planned)
 - The rollback step has been implemented and the health check passes on every deploy, but a real failed deploy has not been triggered to watch the rollback run.
