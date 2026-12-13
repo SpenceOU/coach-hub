@@ -11,6 +11,7 @@ Working now:
 - Schedule: coaches create and cancel practices and games; everyone can view them
 - Attendance: coaches mark who attended each event
 - Docker container, automated tests, and GitHub Actions CI
+- Deployed to Google Cloud Run
 
 Planned next (see Jira): parent-only-sees-own-child privacy, announcements, attendance report, AI-drafted announcements, PostgreSQL.
 
@@ -53,7 +54,9 @@ Run the tests:
 
 ## Deployment
 
-The app is built from the Dockerfile and deployed to Google Cloud Run. Cloud Run provides the PORT variable, and the container listens on it. Note: the MVP uses SQLite stored in the container, so data resets when Cloud Run restarts. PostgreSQL will fix this in Sprint 2.
+Live app: https://coach-hub-699737660769.us-central1.run.app
+
+The app is built from the Dockerfile and deployed to Google Cloud Run through a Cloud Build trigger on the main branch. Cloud Run provides the PORT variable, and the container listens on it. Note: the MVP uses SQLite stored in the container, so data resets when Cloud Run restarts. PostgreSQL will fix this in Sprint 2.
 
 ## Git Workflow
 
