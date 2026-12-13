@@ -41,8 +41,8 @@ Coach Hub is a web app that helps youth sports coaches manage their team in one 
 
 ## Project Planning
 
-- Jira: https://spencer-utomi.atlassian.net/jira/software/projects/KAN/boards
-- Confluence: Project Overview page (add your Confluence page link here)
+- Jira: https://spencer-utomi.atlassian.net/jira/software/projects/KAN/boards/1
+- Confluence: https://spencer-utomi.atlassian.net/wiki/spaces/~712020c9ff64408936469e91dc057880e6d2ad/overview
 
 ## Status
 
