@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h2>Attendance report</h2>
+<p>Percent of recorded practices and games attended. Players under {{ threshold }}% are highlighted.</p>
+<table>
+<tr><th>#</th><th>Player</th><th>Attended</th><th>Recorded events</th><th>Percent</th></tr>
+{% for r in rows %}
+<tr{% if r['low'] %} class="low"{% endif %}>
+<td>{{ r['jersey'] or '' }}</td><td>{{ r['name'] }}</td><td>{{ r['attended'] }}</td><td>{{ r['recorded'] }}</td>
+<td>{% if r['percent'] is none %}No data yet{% else %}{{ r['percent'] }}%{% endif %}</td></tr>
+{% else %}<tr><td colspan="5">No players yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

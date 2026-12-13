@@ -11,6 +11,7 @@
     {% if g.user %}<a href="{{ url_for('roster.list_players') }}">Roster</a>{% endif %}
     {% if g.user %}<a href="{{ url_for('events.schedule') }}">Schedule</a>{% endif %}
     {% if g.user %}<a href="{{ url_for('announcements.list_announcements') }}">Announcements</a>{% endif %}
+    {% if g.user %}<a href="{{ url_for('reports.attendance_report') }}">Attendance report</a>{% endif %}
 </nav>
 {% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
 {% block content %}{% endblock %}
