@@ -22,7 +22,8 @@ def create_app(test_config=None):
     def health():
         return {"status": "healthy"}
 
-    from . import db, auth
+    from . import db, auth, logs
+    logs.init_logging(app)
     db.init_app(app)
     app.register_blueprint(auth.bp)
     from . import roster
