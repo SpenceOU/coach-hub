@@ -26,3 +26,11 @@ CREATE TABLE IF NOT EXISTS attendance (
     present INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (event_id, player_id)
 );
+
+CREATE TABLE IF NOT EXISTS announcements (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    body TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    author_id INTEGER REFERENCES users(id) ON DELETE SET NULL
+);

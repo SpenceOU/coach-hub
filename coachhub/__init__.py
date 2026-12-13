@@ -26,5 +26,7 @@ def create_app(test_config=None):
     app.register_blueprint(roster.bp)
     from . import events
     app.register_blueprint(events.bp)
+    from . import announcements
+    app.register_blueprint(announcements.bp)
 
     return app
