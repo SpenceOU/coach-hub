@@ -11,3 +11,4 @@ form.inline{display:inline}
 .card{border:1px solid #ccc;border-radius:6px;padding:10px 14px;margin-bottom:12px;background:#fafcff}
 .card h3{margin:0 0 4px}
 textarea{width:100%;max-width:520px;padding:6px;box-sizing:border-box}
+tr.low td{background:#fde8e8}
