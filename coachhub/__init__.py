@@ -13,7 +13,10 @@ def create_app(test_config=None):
 
     @app.route("/")
     def index():
-        return render_template("index.html")
+        from flask import g
+        from .announcements import latest_announcements
+        announcements = latest_announcements(3) if g.user else []
+        return render_template("index.html", announcements=announcements)
 
     @app.route("/health")
     def health():

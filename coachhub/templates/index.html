@@ -2,4 +2,9 @@
 <h2>Welcome to Coach Hub</h2>
 <p>One place for your youth team: roster, schedule, and attendance.</p>
 {% if not g.user %}<p><a href="{{ url_for('auth.login') }}">Log in</a> or <a href="{{ url_for('auth.register') }}">sign up as a coach</a>.</p>{% endif %}
+{% if g.user and announcements %}
+<h3>Latest announcements</h3>
+{% for a in announcements %}<div class="card"><strong>{{ a['title'] }}</strong> <small>{{ a['created_at'][:10] }}</small><p>{{ a['body'] }}</p></div>{% endfor %}
+<p><a href="{{ url_for('announcements.list_announcements') }}">See all announcements</a></p>
+{% endif %}
 {% endblock %}

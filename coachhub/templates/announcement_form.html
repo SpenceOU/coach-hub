@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h2>Post announcement</h2>
+<form method="post">
+    <label>Title<br><input name="title" maxlength="100" required></label><br>
+    <label>Message<br><textarea name="body" rows="5" maxlength="1000" required></textarea></label><br>
+    <button>Post</button>
+</form>
+{% endblock %}

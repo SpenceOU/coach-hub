@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<h2>Announcements</h2>
+{% if g.user['role'] == 'coach' %}<p><a href="{{ url_for('announcements.new_announcement') }}">+ Post announcement</a></p>{% endif %}
+{% for a in announcements %}
+<div class="card">
+    <h3>{{ a['title'] }}</h3>
+    <small>{{ a['created_at'][:10] }}</small>
+    <p>{{ a['body'] }}</p>
+    {% if g.user['role'] == 'coach' %}
+    <form class="inline" method="post" action="{{ url_for('announcements.delete_announcement', announcement_id=a['id']) }}"><button class="danger">Delete</button></form>
+    {% endif %}
+</div>
+{% else %}<p>No announcements yet.</p>{% endfor %}
+{% endblock %}
