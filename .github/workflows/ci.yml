@@ -1,20 +1,104 @@
-name: CI
+name: CI/CD Pipeline
 
+# Tests run on every push and pull request.
+# Deployment only runs after tests pass, and only for pushes to main.
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
 
+env:
+  SERVICE_NAME: coach-hub
+
 jobs:
   test:
+    name: Run tests and build image
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements-dev.txt
-      - run: pytest -v
-      - name: Build Docker image
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run tests
+        run: pytest -v
+
+      - name: Build Docker image (smoke test)
         run: docker build -t coach-hub .
+
+  deploy:
+    name: Deploy to Google Cloud Run
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+
+      - name: Set up Google Cloud CLI
+        uses: google-github-actions/setup-gcloud@v2
+        with:
+          project_id: ${{ secrets.GCP_PROJECT_ID }}
+
+      - name: Configure Docker for Google Cloud
+        run: gcloud auth configure-docker --quiet
+
+      - name: Remember the current revision (for rollback)
+        run: |
+          PREV=$(gcloud run services describe $SERVICE_NAME --region ${{ secrets.GCP_REGION }} --format='value(status.latestReadyRevisionName)' 2>/dev/null || echo "")
+          echo "PREV_REVISION=$PREV" >> $GITHUB_ENV
+          echo "Current revision: ${PREV:-none}"
+
+      - name: Build and push image
+        run: |
+          IMAGE=gcr.io/${{ secrets.GCP_PROJECT_ID }}/$SERVICE_NAME:${{ github.sha }}
+          docker build -t $IMAGE .
+          docker push $IMAGE
+
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy $SERVICE_NAME \
+            --image gcr.io/${{ secrets.GCP_PROJECT_ID }}/$SERVICE_NAME:${{ github.sha }} \
+            --region ${{ secrets.GCP_REGION }} \
+            --platform managed \
+            --allow-unauthenticated \
+            --port 8080 \
+            --memory 512Mi \
+            --cpu 1 \
+            --max-instances 2 \
+            --set-env-vars SECRET_KEY=${{ secrets.SECRET_KEY }}
+
+      - name: Health check (roll back if it fails)
+        run: |
+          URL=$(gcloud run services describe $SERVICE_NAME --region ${{ secrets.GCP_REGION }} --format='value(status.url)')
+          echo "Service URL: $URL"
+          if curl --fail --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors "$URL/health"; then
+            echo "Health check passed."
+            echo "### Deployed" >> $GITHUB_STEP_SUMMARY
+            echo "Live URL: $URL" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "Health check FAILED."
+            if [ -n "$PREV_REVISION" ]; then
+              echo "Rolling back to $PREV_REVISION"
+              gcloud run services update-traffic $SERVICE_NAME --region ${{ secrets.GCP_REGION }} --to-revisions $PREV_REVISION=100
+            fi
+            exit 1
+          fi
