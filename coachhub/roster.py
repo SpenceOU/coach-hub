@@ -6,6 +6,7 @@ bp = Blueprint("roster", __name__, url_prefix="/roster")
 
 
 def _clean_player(form):
+    """Validate and normalize player form data, returning data and an optional error."""
     name = (form.get("name") or "").strip()
     jersey = (form.get("jersey") or "").strip()
     if not name:
