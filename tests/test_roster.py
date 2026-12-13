@@ -11,6 +11,16 @@ def test_coach_can_add_edit_remove_player(coach):
     assert b"Jamal" not in coach.get("/roster/").data
 
 
+def test_roster_rejects_non_numeric_jersey_number(coach):
+    response = coach.post(
+        "/roster/add",
+        data={"name": "Jamal", "jersey": "not-a-number", "contact": "555-0100"},
+    )
+
+    assert b"Jersey number must be a number." in response.data
+    assert b"Jamal" not in coach.get("/roster/").data
+
+
 def test_parent_cannot_edit_or_see_contacts(app, coach, client):
     coach.post("/roster/add", data={"name": "Jamal", "jersey": "23", "contact": "555-0100"})
     coach.post("/users/new", data={"email": "mom@example.com", "password": "password123", "role": "parent"})

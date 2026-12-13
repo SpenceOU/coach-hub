@@ -66,12 +66,28 @@ Every feature was built on its own branch and merged into main with a pull reque
 - feature/roster
 - feature/schedule-and-attendance
 - feature/tests-ci-docs
+- feature/copilot-input-checks
 
 ## AI Tool Usage
 
-- Claude (Anthropic AI assistant): generated the initial Flask structure, routes, templates, tests, Dockerfile, and CI workflow; I reviewed the code, ran the tests, and wrote the pull requests and Jira updates.
-- GitHub Copilot: planned for inline suggestions and test ideas while editing.
-- Review: all AI-generated code was run and tested before merging. Player data is never sent to any AI tool.
+**Claude (Anthropic AI assistant)** generated the first version of the Flask structure, routes, templates, tests, Dockerfile, and CI workflow. I reviewed the code, ran the tests, and wrote the pull requests and Jira updates.
+
+**GitHub Copilot (Copilot Chat in VS Code)** was used on the feature/copilot-input-checks branch:
+- It wrote the test test_roster_rejects_non_numeric_jersey_number, which checks that a non-numeric jersey number is rejected and the player is not saved.
+- It added a docstring to the _clean_player function in coachhub/roster.py.
+
+**Example of AI-generated code (Claude):** the input validation for the roster form:
+
+    def _clean_player(form):
+        name = (form.get("name") or "").strip()
+        jersey = (form.get("jersey") or "").strip()
+        if not name:
+            return None, "Name is required."
+        if jersey and not jersey.isdigit():
+            return None, "Jersey number must be a number."
+        return (name, int(jersey) if jersey else None, (form.get("contact") or "").strip()), None
+
+**Impact on development:** AI tools sped up writing boilerplate and tests, so I spent more time reviewing code, testing, and deploying. Every AI change was run through the pytest suite (14 tests) and CI before merging. Player data is never sent to any AI tool.
 
 ## Project Planning
 
