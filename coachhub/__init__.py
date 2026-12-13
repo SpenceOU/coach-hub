@@ -1,0 +1,23 @@
+import os
+from flask import Flask, render_template
+
+
+def create_app(test_config=None):
+    app = Flask(__name__)
+    app.config.from_mapping(
+        SECRET_KEY=os.environ.get("SECRET_KEY", "dev-only-change-me"),
+        DATABASE=os.environ.get("DATABASE", "/tmp/coachhub.db"),
+    )
+    if test_config:
+        app.config.update(test_config)
+
+    @app.route("/")
+    def index():
+        return render_template("index.html")
+
+    @app.route("/health")
+    def health():
+        return {"status": "healthy"}
+
+
+    return app
